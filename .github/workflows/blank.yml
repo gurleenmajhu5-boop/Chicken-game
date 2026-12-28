@@ -21,7 +21,7 @@ jobs:
           unzip -o "$ZIP" -d project
           test -f project/settings.gradle.kts || { echo "Old ZIP: upload the new one"; exit 1; }
       - name: Build debug APK
-        run: gradle -p project :app:assembleDebug --stacktrace
+        run: gradle -p project :app:assemblerelease --stacktrace
       - uses: actions/upload-artifact@v6
         with:
           name: chicken-debug-apk
